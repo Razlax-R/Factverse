@@ -55,10 +55,16 @@ Clone the repository:
 git clone https://github.com/Razlax-R/Factverse.git
 ```
 
+Activate the environment:
+
+```bash
+env\Scripts\activate
+```
+
 Navigate to the project folder:
 
 ```bash
-cd Factverse
+cd myapp
 ```
 
 Install dependencies:
