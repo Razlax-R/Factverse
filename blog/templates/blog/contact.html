@@ -1,0 +1,153 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+
+        <h1 class="fact-title">📬 Contact FactVerse</h1>
+
+        <p class="lead text-muted px-lg-5">
+            Have a question, found an interesting fact, or noticed something that needs updating?
+            We'd love to hear from you!
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Left Side -->
+        <div class="col-12 col-lg-5">
+
+            <div class="card shadow border-0 p-4 h-100">
+
+                <h3 class="mb-4">💡 Why Contact Us?</h3>
+
+                <p>
+                    FactVerse is built for curious minds. Your feedback helps us improve
+                    our content and provide accurate, engaging facts for everyone.
+                </p>
+
+                <hr>
+
+                <h5>📌 You can contact us to:</h5>
+
+                <ul class="contact-list mt-3">
+                    <li>✅ Suggest an interesting fact.</li>
+                    <li>✅ Report incorrect or outdated information.</li>
+                    <li>✅ Request a new topic or category.</li>
+                    <li>✅ Share your feedback and ideas.</li>
+                    <li>✅ Report broken links or website issues.</li>
+                </ul>
+
+                <div class="alert alert-info mt-4">
+
+                    <strong>🌍 Our Goal</strong><br>
+
+                    We aim to make learning enjoyable by sharing reliable and fascinating facts from around the world.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="col-12 col-lg-7">
+
+            <div class="card shadow border-0 p-4 h-100">
+
+                <h3 class="mb-4">✉️ Send us a Message</h3>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <!-- Name -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">Name</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="name"
+                            value="{{name}}"
+                            placeholder="Enter your name">
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">Email</label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            name="email"
+                            value="{{email}}"
+                            placeholder="Enter your email">
+
+                    </div>
+
+                    <!-- Message -->
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">Message</label>
+
+                        <textarea
+                            class="form-control"
+                            name="message"
+                            rows="6"
+                            placeholder="Share your thoughts...">{{message}}</textarea>
+
+                    </div>
+
+                    <div class="text-center">
+
+                        <button class="btn btn-primary px-5">
+                            📨 Send Message
+                        </button>
+
+                    </div>
+
+                </form>
+
+                {% if success_message %}
+
+                <div class="toast-container position-fixed top-0 end-0 p-3">
+
+                    <div class="toast show text-bg-success border-0">
+
+                        <div class="d-flex">
+
+                            <div class="toast-body">
+                                ✅ Your message has been sent successfully!
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn-close btn-close-white me-2 m-auto"
+                                data-bs-dismiss="toast">
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
